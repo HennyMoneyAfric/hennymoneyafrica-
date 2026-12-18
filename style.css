@@ -1,5 +1,23 @@
+/* =========================================================
+   HENNYMONEY AFRIC V4.0
+   African Music • Digital Creativity • Culture
+   ========================================================= */
 
-/* HennyMoneyAfric V3.0 Design System */
+:root {
+    --navy: #08111f;
+    --navy-light: #101c2e;
+    --card: #162235;
+    --card-hover: #1c2c42;
+    --gold: #d4af37;
+    --gold-light: #f1d779;
+    --green: #22c55e;
+    --green-dark: #168a43;
+    --white: #ffffff;
+    --muted: #c2ccda;
+    --border: rgba(255,255,255,0.10);
+    --shadow: 0 12px 35px rgba(0,0,0,0.25);
+    --radius: 18px;
+}
 
 * {
     margin: 0;
@@ -9,198 +27,374 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #08111f;
-    color: #ffffff;
-    line-height: 1.7;
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.75;
+    font-size: 16px;
 }
 
 a {
-    color: inherit;
+    color: var(--gold-light);
     text-decoration: none;
+    transition: color 0.25s ease, background 0.25s ease;
 }
 
-/* Navigation */
+a:hover {
+    color: var(--green);
+}
 
-nav {
+a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+    border-radius: 5px;
+}
+
+/* HEADER AND NAVIGATION */
+
+header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: #101827;
-    padding: 15px 20px;
-    text-align: center;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+    background: rgba(8,17,31,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    max-width: 1250px;
+    margin: auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
 }
 
 nav a {
+    color: var(--white);
     display: inline-block;
-    margin: 8px;
-    font-weight: bold;
-    transition: 0.3s;
+    padding: 9px 13px;
+    margin: 2px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    border-radius: 8px;
 }
 
 nav a:hover {
-    color: #22c55e;
+    color: var(--gold-light);
+    background: rgba(212,175,55,0.10);
 }
 
+/* MAIN CONTENT */
 
-/* Hero Section */
+main {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 25px 24px;
+}
+
+section {
+    background: linear-gradient(
+        145deg,
+        var(--card),
+        var(--navy-light)
+    );
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 35px;
+    margin: 25px 0;
+    box-shadow: var(--shadow);
+    transition: border-color 0.25s ease;
+}
+
+section:hover {
+    border-color: rgba(212,175,55,0.35);
+}
+
+section h2 {
+    color: var(--gold-light);
+    font-size: 1.65rem;
+    line-height: 1.35;
+    margin-bottom: 18px;
+}
+
+section p {
+    color: var(--muted);
+    margin: 12px 0;
+}
+
+/* HERO SECTION */
 
 .hero {
-    background:
-    linear-gradient(
-    rgba(0,0,0,0.55),
-    rgba(0,0,0,0.65)
-    ),
-    url("banner.jpg");
-
-    background-size: cover;
-    background-position: center;
-
-    padding: 100px 20px;
+    position: relative;
+    overflow: hidden;
     text-align: center;
+    padding: 85px 25px;
+    margin-top: 15px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(8,17,31,0.88),
+            rgba(8,17,31,0.72)
+        ),
+        url("banner.jpg") center/cover no-repeat;
+    border: 1px solid rgba(212,175,55,0.35);
 }
-
 
 .hero img {
-    width: 160px;
-    height: 160px;
+    width: 165px;
+    height: 165px;
     object-fit: cover;
     border-radius: 50%;
-    border: 4px solid #22c55e;
+    border: 4px solid var(--gold);
+    box-shadow: 0 0 30px rgba(212,175,55,0.25);
+    margin-bottom: 15px;
 }
-
 
 .hero h1 {
-    font-size: 3rem;
-    margin-top: 20px;
+    color: var(--gold-light);
+    font-size: clamp(2.1rem, 6vw, 3.5rem);
+    line-height: 1.2;
+    margin: 15px 0;
 }
-
 
 .hero p {
     max-width: 850px;
-    margin: 15px auto;
-    font-size: 1.1rem;
+    margin: 14px auto;
+    color: var(--white);
+    font-size: 1.08rem;
 }
 
+/* BUTTONS */
 
-/* Buttons */
-
+.button,
 .btn {
     display: inline-block;
-    background: #22c55e;
-    color: white;
-    padding: 12px 22px;
-    margin: 8px;
+    background: linear-gradient(
+        135deg,
+        var(--green),
+        var(--green-dark)
+    );
+    color: #ffffff;
+    padding: 13px 23px;
+    margin: 9px 7px;
+    border: 1px solid rgba(255,255,255,0.12);
     border-radius: 10px;
-    font-weight: bold;
-    transition: 0.3s;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
 }
 
-
+.button:hover,
 .btn:hover {
+    color: var(--navy);
+    background: var(--gold);
     transform: translateY(-3px);
-    opacity: 0.9;
+    box-shadow: 0 8px 20px rgba(212,175,55,0.2);
 }
 
+/* LISTS */
 
-/* Layout */
+ul {
+    padding-left: 25px;
+    margin: 15px 0;
+}
+
+li {
+    color: var(--muted);
+    margin: 7px 0;
+}
+
+section li::marker {
+    color: var(--gold);
+}
+
+/* SOCIAL LINKS */
+
+section ul a {
+    font-weight: 600;
+}
+
+section ul a:hover {
+    color: var(--green);
+}
+
+/* GENERAL IMAGES */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* FOOTER */
+
+footer {
+    background: #050c16;
+    border-top: 2px solid rgba(212,175,55,0.55);
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 45px;
+}
+
+footer p {
+    color: var(--muted);
+    margin: 10px 0;
+    font-size: 0.94rem;
+}
+
+footer a {
+    color: var(--gold-light);
+    display: inline-block;
+    margin: 3px;
+}
+
+footer a:hover {
+    color: var(--green);
+}
+
+/* RESPONSIVE TABLETS */
+
+@media (max-width: 900px) {
+    nav {
+        gap: 2px;
+        padding: 10px;
+    }
+
+    nav a {
+        padding: 8px 10px;
+        font-size: 0.88rem;
+    }
+
+    main {
+        padding: 18px;
+    }
+
+    section {
+        padding: 28px;
+    }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 600px) {
+    body {
+        font-size: 15px;
+    }
+
+    nav {
+        justify-content: center;
+        padding: 8px 5px;
+        gap: 3px;
+    }
+
+    nav a {
+        font-size: 0.82rem;
+        padding: 8px 9px;
+        margin: 1px;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    section {
+        padding: 22px 18px;
+        margin: 16px 0;
+        border-radius: 14px;
+    }
+
+    section h2 {
+        font-size: 1.35rem;
+    }
+
+    .hero {
+        padding: 60px 16px;
+    }
+
+    .hero img {
+        width: 135px;
+        height: 135px;
+    }
+
+    .hero h1 {
+        font-size: 2.1rem;
+    }
+
+    .hero p {
+        font-size: 0.98rem;
+    }
+
+    .button,
+    .btn {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+        padding: 13px 15px;
+    }
+
+    footer {
+        padding: 30px 14px;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* V4.0 BACKWARD COMPATIBILITY */
 
 .container {
+    width: 100%;
     max-width: 1200px;
-    margin: auto;
+    margin: 0 auto;
     padding: 30px 20px;
 }
 
-
 .card {
-    background: #162235;
+    background: var(--card);
     padding: 25px;
     margin: 25px 0;
-    border-radius: 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
 }
-
 
 .grid {
     display: grid;
     grid-template-columns: repeat(
-    auto-fit,
-    minmax(250px,1fr)
+        auto-fit,
+        minmax(250px, 1fr)
     );
     gap: 20px;
 }
-
-
-/* Titles */
-
-h2 {
-    color: #22c55e;
-    margin-bottom: 15px;
-}
-
-
-h3 {
-    margin-bottom: 10px;
-}
-
-
-/* Images */
-
-img {
-    max-width: 100%;
-}
-
-
-/* Lists */
-
-ul {
-    padding-left: 25px;
-}
-
-
-/* Social Links */
 
 .social .btn {
     margin: 5px;
 }
 
-
-/* Footer */
-
-footer {
-    background: #101827;
-    text-align: center;
-    padding: 35px 20px;
-    margin-top: 50px;
-    border-top: 1px solid rgba(255,255,255,0.1);
+h2 {
+    color: var(--green);
+    margin-bottom: 15px;
 }
 
-
-/* Mobile Optimization */
-
-@media(max-width:768px){
-
-    .hero {
-        padding: 70px 15px;
-    }
-
-
-    .hero h1 {
-        font-size: 2.2rem;
-    }
-
-
-    nav a {
-        display: block;
-        margin: 10px;
-    }
-
-
-    .card {
-        padding: 20px;
-    }
-
+h3 {
+    margin-bottom: 10px;
 }
